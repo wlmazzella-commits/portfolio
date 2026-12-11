@@ -777,7 +777,7 @@ ul, ol { list-style: none; }
 /* Mobile: espaciado único en todo el sitio
    etiqueta→título 14 · título→texto 24 · texto→imagen/tarjetas 28 · entre secciones 72 */
 @media (max-width: 760px) {
-  .capitulo:not(.portada) { padding-top: 48px; padding-bottom: 24px; scroll-margin-top: 24px; }
+  .capitulo:not(.portada) { padding-top: 48px; padding-bottom: 24px; scroll-margin-top: 66px; }
   .caso__h2 + *, .titulo + .secundario, .contacto__titulo + * { margin-top: 24px !important; }
   .caso__lado-texto .caso__texto { margin-top: 24px; }
   .caso__lado, .caso__lado--dos { gap: 28px; }
@@ -829,3 +829,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .caso__texto + .escenario { margin-top: 12px !important; }
   .escenario--uno { margin-left: 0; margin-right: 0; padding: 16px 0 44px; margin-bottom: -44px; }
 }
+
+/* Pantalla ampliada: reservar arriba el lugar del botón cerrar para que nunca tape la imagen */
+.lupa { box-sizing: border-box; padding: 76px 20px 28px; }
+.lupa__cerrar { top: 16px; right: 16px; }

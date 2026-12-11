@@ -142,7 +142,7 @@ actualizarProgreso();
     contenido.innerHTML = '';
     const copia = p.querySelector('figure').cloneNode(true);
     contenido.appendChild(copia);
-    contenido.style.zoom = Math.min(1.4, (window.innerHeight - 80) / 650, (window.innerWidth - 40) / 300);
+    contenido.style.zoom = Math.min(1.4, (window.innerHeight - 104) / 650, (window.innerWidth - 40) / 300);
     capa.hidden = false;
     document.body.style.overflow = 'hidden';
     cerrarBtn.focus();
