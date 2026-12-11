@@ -145,6 +145,7 @@ actualizarProgreso();
     contenido.style.zoom = Math.min(1.4, (window.innerHeight - 104) / 650, (window.innerWidth - 40) / 300);
     capa.hidden = false;
     document.body.style.overflow = 'hidden';
+    if (window.umami) umami.track("Ampliar pantalla", { pagina: location.pathname });
     cerrarBtn.focus();
   };
   const cerrar = () => {
@@ -222,4 +223,34 @@ actualizarProgreso();
     }
   });
   if (location.hash) window.addEventListener('load', () => setTimeout(() => irA(location.hash.slice(1), false), 50));
+})();
+
+// Métrica: la persona llegó al final del caso
+(() => {
+  const fin = document.querySelector('a[data-umami-event="Siguiente caso"]');
+  if (!fin || !('IntersectionObserver' in window)) return;
+  const obs = new IntersectionObserver((entradas) => {
+    if (!entradas[0].isIntersecting) return;
+    obs.disconnect();
+    if (window.umami) umami.track('Caso leído completo', { caso: location.pathname });
+  });
+  obs.observe(fin);
+})();
+
+// Métrica: la persona copió el correo
+document.addEventListener('copy', () => {
+  const texto = String(window.getSelection());
+  if (texto.includes('wlmazzella@gmail.com') && window.umami) umami.track('Contacto: correo copiado');
+});
+
+// Métrica: la persona llegó a la sección de contacto
+(() => {
+  const correo = document.querySelector('#contacto a[href^="mailto:"]');
+  if (!correo || !('IntersectionObserver' in window)) return;
+  const obs = new IntersectionObserver((entradas) => {
+    if (!entradas[0].isIntersecting) return;
+    obs.disconnect();
+    if (window.umami) umami.track('Llegó a Contacto');
+  });
+  obs.observe(correo);
 })();
