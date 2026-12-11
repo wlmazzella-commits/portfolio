@@ -833,3 +833,24 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* Pantalla ampliada: reservar arriba el lugar del botón cerrar para que nunca tape la imagen */
 .lupa { box-sizing: border-box; padding: 76px 20px 28px; }
 .lupa__cerrar { top: 16px; right: 16px; }
+
+/* Pie: con qué está construido */
+.pie { flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+.pie__hecho { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0; }
+@media (max-width: 900px) { .pie__texto-hecho { flex-basis: 100%; } }
+.pie__herramienta { display: inline-flex; align-items: center; gap: 6px; color: var(--texto); font-weight: 500; }
+.pie__logo { width: 16px; height: 16px; flex: none; }
+
+/* Menú en celular: nombre y rol en dos líneas */
+@media (max-width: 600px) {
+  .menu__nombre { display: flex; flex-direction: column; line-height: 1.2; }
+  .menu__rol { display: block; font-size: .78rem; margin-top: 2px; }
+  .menu__rol .menu__punto { display: none; }
+}
+@media (max-width: 900px) {
+  .pie { align-items: center; text-align: center; }
+  .pie__hecho { justify-content: center; }
+  .pie__hecho::after { content: none; }
+}
+/* Menú cerrado en celular/tablet: el nav vacío no ocupa lugar (descentraba el contenido) */
+@media (max-width: 900px) { .menu:not(.menu--abierto) > nav { display: none; } }
