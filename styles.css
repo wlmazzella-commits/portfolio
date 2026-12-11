@@ -821,3 +821,11 @@ ul, ol { list-style: none; }
 
 /* Evita que el celular agrande solo los textos chicos (desarmaba las pantallas de los casos) */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Mobile: carrusel con lugar para la sombra de las pantallas (sin cortarla) */
+@media (max-width: 760px) {
+  .escenario { margin-left: -24px; margin-right: -24px; padding: 16px 24px 44px; scroll-padding-left: 24px; margin-bottom: -44px; }
+  .caso__lado .escenario { margin-top: -16px !important; }
+  .caso__texto + .escenario { margin-top: 12px !important; }
+  .escenario--uno { margin-left: 0; margin-right: 0; padding: 16px 0 44px; margin-bottom: -44px; }
+}
