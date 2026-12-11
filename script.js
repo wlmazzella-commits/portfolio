@@ -254,3 +254,14 @@ document.addEventListener('copy', () => {
   });
   obs.observe(correo);
 })();
+
+// Curiosidades: botón +1
+document.querySelectorAll('.mas-uno__btn').forEach((boton) => {
+  const mensaje = boton.nextElementSibling;
+  boton.addEventListener('click', () => {
+    const activo = boton.getAttribute('aria-pressed') !== 'true';
+    boton.setAttribute('aria-pressed', String(activo));
+    mensaje.textContent = activo ? boton.dataset.mensaje : '';
+    if (activo && window.umami) umami.track('+1 Curiosidades', { curiosidad: boton.dataset.curiosidad });
+  });
+});

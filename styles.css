@@ -867,3 +867,16 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   #proyectos .historia__paso:last-child { border-bottom: 0; }
   #proyectos .historia__titulo { font-size: 1.3rem !important; }
 }
+
+/* Curiosidades: botón +1 */
+#datos .grilla-3 > article { display: flex; flex-direction: column; }
+.mas-uno { margin-top: auto; padding-top: 16px; display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.mas-uno__btn {
+  flex: none; font: inherit; font-weight: 600; font-size: .9rem; padding: 7px 16px; border-radius: 999px;
+  border: 1px solid var(--vidrio-borde); background: transparent; color: var(--texto); cursor: pointer;
+  transition: transform .15s ease;
+}
+.mas-uno__btn:active { transform: scale(.94); }
+.mas-uno__btn[aria-pressed="true"] { background: var(--boton-fondo); color: var(--boton-texto); border-color: var(--boton-fondo); }
+.mas-uno__msg { margin: 0; font-size: .9rem; color: var(--texto); }
+@media (prefers-reduced-motion: reduce) { .mas-uno__btn { transition: none; } }
