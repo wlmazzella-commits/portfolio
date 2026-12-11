@@ -854,3 +854,16 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 /* Menú cerrado en celular/tablet: el nav vacío no ocupa lugar (descentraba el contenido) */
 @media (max-width: 900px) { .menu:not(.menu--abierto) > nav { display: none; } }
+.capitulo:focus { outline: none; }
+
+/* Capítulo 3 en mobile: los casos dentro de un panel */
+@media (max-width: 760px) {
+  #proyectos .historia {
+    background: var(--vidrio); border: 1px solid var(--vidrio-borde);
+    border-radius: 24px; padding: 8px 20px; margin-top: 28px;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
+  #proyectos .historia__paso { padding: 24px 0 !important; border-bottom: 1px solid var(--vidrio-borde); }
+  #proyectos .historia__paso:last-child { border-bottom: 0; }
+  #proyectos .historia__titulo { font-size: 1.3rem !important; }
+}

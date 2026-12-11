@@ -195,3 +195,31 @@ actualizarProgreso();
   });
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) abrir(false); });
 })();
+
+/* Al saltar a una sección, el título queda siempre a la misma altura, debajo del menú */
+(function () {
+  const menu = document.querySelector('.menu');
+  function irA(id, suave) {
+    const seccion = document.getElementById(id);
+    if (!seccion || !menu) return false;
+    const ancla = seccion.querySelector('.etiqueta') || seccion;
+    const y = ancla.getBoundingClientRect().top + window.scrollY - (menu.getBoundingClientRect().bottom + 28);
+    const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: Math.max(0, y), behavior: suave && !reducir ? 'smooth' : 'auto' });
+    return true;
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    if (!id || id === 'contenido' || id === 'hola') return;
+    if (irA(id, true)) {
+      e.preventDefault();
+      history.pushState(null, '', '#' + id);
+      const s = document.getElementById(id);
+      if (!s.hasAttribute('tabindex')) s.setAttribute('tabindex', '-1');
+      s.focus({ preventScroll: true });
+    }
+  });
+  if (location.hash) window.addEventListener('load', () => setTimeout(() => irA(location.hash.slice(1), false), 50));
+})();
