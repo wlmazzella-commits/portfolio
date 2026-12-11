@@ -818,3 +818,6 @@ ul, ol { list-style: none; }
   .menu--abierto .menu__links a { display: block; padding: 12px 0; font-size: 1.05rem; color: var(--texto); }
 }
 @media (prefers-reduced-motion: reduce) { .menu, .menu__abrir span, .menu__abrir span::before, .menu__abrir span::after { transition: none; } }
+
+/* Evita que el celular agrande solo los textos chicos (desarmaba las pantallas de los casos) */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
