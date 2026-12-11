@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clarification Agent: preguntar para entender · Walter Mazzella Arleo</title>
+  <meta name="description" content="Caso: cómo diseñé un agente desambiguador para el asistente de IA de ueno bank, que pregunta lo justo antes de derivar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261211j" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora__luz aurora__luz--1"></span>
+    <span class="aurora__luz aurora__luz--2"></span>
+    <span class="aurora__luz aurora__luz--3"></span>
+  </div>
+
+  <header class="menu">
+    <a class="menu__nombre" href="index.html">Walter Mazzella Arleo<span class="menu__rol"> · Conversational AI Designer</span></a>
+    <nav aria-label="Principal">
+      <ul class="menu__links">
+        <li><a href="index.html#sobre-mi">Sobre mí</a></li>
+        <li><a href="index.html#proyectos">Proyectos</a></li>
+        <li><a href="index.html#datos">Curiosidades</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="tema" type="button" aria-pressed="false" aria-label="Activar modo claro">
+      <span aria-hidden="true">◐</span>
+    </button>
+  </header>
+
+  <main id="contenido" class="caso">
+
+    <a class="caso__volver enlace" href="index.html#proyectos"><span aria-hidden="true">←</span> Volver a proyectos</a>
+
+    <!-- ===== Encabezado ===== -->
+    <header class="caso__cabecera">
+      <p class="etiqueta">01 · ITTI · Banca in-app</p>
+      <h1 class="caso__titulo">Clarification Agent: preguntar para entender</h1>
+      <p class="caso__bajada secundario">
+        Un agente desambiguador, transversal a todo el chatbot, que detecta cada
+        input ambiguo y lo clarifica con preguntas naturales para que el pedido
+        llegue al agente correcto.
+      </p>
+      <dl class="caso__ficha vidrio">
+        <div><dt>Mi rol</dt><dd>Conversational AI Designer</dd></div>
+        <div><dt>Arquitectura</dt><dd>Multiagente</dd></div>
+        <div><dt>Canal</dt><dd>In-app</dd></div>
+        <div><dt>Foco</dt><dd>Intención, prompt y evaluación</dd></div>
+      </dl>
+    </header>
+
+    <!-- ===== Proceso ===== -->
+    <figure class="flujo vidrio revelar" aria-labelledby="flujo-titulo">
+      <figcaption id="flujo-titulo" class="vidrio__etiqueta">El recorrido de cada pedido ambiguo</figcaption>
+      <ol class="flujo__pasos flujo__pasos--4">
+        <li class="flujo__paso">
+          <span class="flujo__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4"/><path d="M12 14.2v.1"/></svg></span>
+          <strong>Input ambiguo</strong><span class="secundario">le falta un dato</span>
+        </li>
+        <li class="flujo__paso">
+          <span class="flujo__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h6M8 17h8"/></svg></span>
+          <strong>Preguntas naturales</strong><span class="secundario">solo lo que falta</span>
+        </li>
+        <li class="flujo__paso">
+          <span class="flujo__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="m9 14 2 2 4-4"/></svg></span>
+          <strong>Input clarificado</strong><span class="secundario">pedido completo</span>
+        </li>
+        <li class="flujo__paso flujo__paso--final">
+          <span class="flujo__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg></span>
+          <strong>El ruteador deriva</strong><span class="secundario">al agente correcto</span>
+        </li>
+      </ol>
+    </figure>
+
+    <!-- ===== Ejemplo de entrada ===== -->
+    <figure class="chat vidrio revelar" aria-label="Ejemplo de conversación">
+      <figcaption class="vidrio__etiqueta">Un pedido real, de los que llegan todos los días</figcaption>
+      <p class="chat__burbuja chat__burbuja--usuario">Me enviaron plata del exterior y todavía no me llega</p>
+      <p class="chat__burbuja chat__burbuja--agente">Te ayudo a encontrarla. Decime, ¿fue una transferencia, un giro o un envío por remesa?</p>
+    </figure>
+
+    <!-- ===== 1. El problema ===== -->
+    <section class="caso__bloque" aria-labelledby="t-problema">
+      <p class="etiqueta">01 · El problema</p>
+      <h2 id="t-problema" class="caso__h2">Una frase, varios agentes posibles</h2>
+      <div class="caso__texto">
+        <p>
+          En una arquitectura multiagente, cada agente se especializa en un tema.
+          Pero las personas no escriben como está organizado el banco: “no recibí el
+          dinero” puede ser un reintegro, una transferencia, un giro o un préstamo.
+          Si el ruteo adivina, la persona termina en el agente equivocado.
+        </p>
+        <p>
+          El desambiguador es transversal a todo el chatbot, y no busca resolver
+          toda la ambigüedad del lenguaje: solo la que impide resolverle un
+          problema a la persona.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== 3. Tres escenarios ===== -->
+    <section class="caso__bloque" aria-labelledby="t-escenarios">
+      <p class="etiqueta">02 · El diseño</p>
+      <h2 id="t-escenarios" class="caso__h2">Tres formas de llegar a medias</h2>
+      <div class="caso__texto">
+        <p>
+          Todo pedido completo tiene un producto, una especificación y una acción.
+          El desambiguador detecta cuál falta y pregunta solo eso.
+        </p>
+      </div>
+      <div class="escenarios">
+        <article class="vidrio revelar">
+          <p class="vidrio__etiqueta">Escenario 1</p>
+          <h3 class="vidrio__dato">Atributo sin producto</h3>
+          <p class="secundario escenarios__desc">Pregunta por una tasa, un costo o un límite, pero no dice de qué.</p>
+          <div class="chat chat--mini">
+            <p class="chat__burbuja chat__burbuja--usuario">¿Qué tasa manejan?</p>
+            <p class="chat__burbuja chat__burbuja--agente">Entiendo que querés saber sobre la tasa. ¿Es de un préstamo personal, de un plazo fijo u otro?</p>
+          </div>
+        </article>
+        <article class="vidrio revelar">
+          <p class="vidrio__etiqueta">Escenario 2</p>
+          <h3 class="vidrio__dato">Producto sin acción</h3>
+          <p class="secundario escenarios__desc">Nombra el producto, pero no qué quiere hacer con él.</p>
+          <div class="chat chat--mini">
+            <p class="chat__burbuja chat__burbuja--usuario">Tarjeta</p>
+            <p class="chat__burbuja chat__burbuja--agente">¿Sobre qué tarjeta: crédito, débito o prepaga? ¿Querés activarla, saber el costo de reposición o reportar una pérdida?</p>
+          </div>
+        </article>
+        <article class="vidrio revelar">
+          <p class="vidrio__etiqueta">Escenario 3</p>
+          <h3 class="vidrio__dato">Acción sin producto</h3>
+          <p class="secundario escenarios__desc">Sabe lo que quiere hacer, pero no sobre qué.</p>
+          <div class="chat chat--mini">
+            <p class="chat__burbuja chat__burbuja--usuario">Quiero pagar la cuota</p>
+            <p class="chat__burbuja chat__burbuja--agente">¿La cuota de qué producto querés pagar?</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 3. Cuándo no preguntar ===== -->
+    <section class="caso__bloque" aria-labelledby="t-reglas">
+      <p class="etiqueta">03 · El criterio</p>
+      <h2 id="t-reglas" class="caso__h2">Saber cuándo no preguntar</h2>
+      <div class="caso__texto">
+        <p>
+          Un agente que pregunta de más es tan molesto como uno que adivina. Si la
+          respuesta es la misma para todos los productos, responde directo. Si
+          cambia según el producto, pregunta primero.
+        </p>
+      </div>
+      <div class="caso__dos">
+        <article class="vidrio revelar">
+          <p class="vidrio__etiqueta">Responde directo</p>
+          <div class="chat chat--mini">
+            <p class="chat__burbuja chat__burbuja--usuario">¿Cómo veo los movimientos de mi cuenta?</p>
+            <p class="chat__burbuja chat__burbuja--agente">Entrá a la app, elegí tu cuenta y tocá el detalle de movimientos.</p>
+          </div>
+        </article>
+        <article class="vidrio revelar">
+          <p class="vidrio__etiqueta">Pregunta primero</p>
+          <div class="chat chat--mini">
+            <p class="chat__burbuja chat__burbuja--usuario">¿Cuánto puedo transferir por día?</p>
+            <p class="chat__burbuja chat__burbuja--agente">¿Desde qué cuenta y hacia dónde? El límite cambia según el caso.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 4. Cómo lo validamos ===== -->
+    <section class="caso__bloque" aria-labelledby="t-validacion">
+      <p class="etiqueta">04 · Cómo lo validamos</p>
+      <h2 id="t-validacion" class="caso__h2">Un dataset tan amplio como la ambigüedad</h2>
+      <div class="caso__texto">
+        <p>
+          Construimos el preprompt en equipo y lo validamos con un dataset de casos
+          reales de todos los productos del banco. Si la ambigüedad atraviesa todo
+          el lenguaje, el dataset también tenía que atravesar todo el banco.
+        </p>
+      </div>
+      <div class="vidrio dataset revelar">
+        <p class="vidrio__etiqueta">Orden de cobertura del dataset</p>
+        <ol class="dataset__dominios">
+          <li class="dataset__dominio--primero">Préstamos <span>el más crítico</span></li>
+          <li>Transferencias</li>
+          <li>Reintegros</li>
+          <li>Giros</li>
+          <li>Tarjetas</li>
+          <li>Inversiones</li>
+        </ol>
+      </div>
+      <div class="caso__texto">
+        <p>
+          Con el input clarificado, el ruteador deriva cada intención al agente que
+          corresponde, y eso mejoró la precisión de las respuestas.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== 6. Lo que aprendí ===== -->
+    <section class="caso__bloque" aria-labelledby="t-aprendi">
+      <p class="etiqueta">05 · Lo que aprendí</p>
+      <h2 id="t-aprendi" class="caso__cita">“Preguntar también es diseñar: cada pregunta de más es una fricción.”</h2>
+    </section>
+
+    <nav class="caso__pie" aria-label="Más casos">
+      <a class="boton boton--borde" href="index.html#proyectos"><span aria-hidden="true">←</span> Volver a proyectos</a>
+      <a class="boton boton--borde" href="caso-rag.html">Siguiente caso <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+
+  <footer class="pie">
+    <p>© 2026 Walter Mazzella Arleo</p>
+    <p>Diseñado para cumplir WCAG 2.2 AA.</p>
+  </footer>
+
+  <script src="script.js?v=20261211j"></script>
+</body>
+</html>

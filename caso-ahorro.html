@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agente de ahorro programado: una transacción que se siente como una conversación · Walter Mazzella Arleo</title>
+  <meta name="description" content="Caso: cómo diseñé un agente transaccional que acompaña a la persona a crear su ahorro programado dentro de la app de ueno bank." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261211j" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora__luz aurora__luz--1"></span>
+    <span class="aurora__luz aurora__luz--2"></span>
+    <span class="aurora__luz aurora__luz--3"></span>
+  </div>
+
+  <header class="menu">
+    <a class="menu__nombre" href="index.html">Walter Mazzella Arleo<span class="menu__rol"> · Conversational AI Designer</span></a>
+    <nav aria-label="Principal">
+      <ul class="menu__links">
+        <li><a href="index.html#sobre-mi">Sobre mí</a></li>
+        <li><a href="index.html#proyectos">Proyectos</a></li>
+        <li><a href="index.html#datos">Curiosidades</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="tema" type="button" aria-pressed="false" aria-label="Activar modo claro">
+      <span aria-hidden="true">◐</span>
+    </button>
+  </header>
+
+  <main id="contenido" class="caso">
+
+    <a class="caso__volver enlace" href="index.html#proyectos"><span aria-hidden="true">←</span> Volver a proyectos</a>
+
+
+    <!-- ===== Encabezado ===== -->
+    <header class="caso__cabecera">
+      <p class="etiqueta">03 · ITTI · Banca in-app</p>
+      <h1 class="caso__titulo">Agente de ahorro programado: una transacción que se siente como una conversación</h1>
+      <p class="caso__bajada secundario">
+        Un agente transaccional que acompaña a la persona a crear su ahorro
+        programado: le pide cada dato, le muestra cuánto rinde según el plazo y resuelve
+        cada error sin que tenga que empezar de nuevo.
+      </p>
+      <dl class="caso__ficha vidrio">
+        <div><dt>Mi rol</dt><dd>Conversational AI Designer</dd></div>
+        <div><dt>Tipo</dt><dd>Agente transaccional</dd></div>
+        <div><dt>Canal</dt><dd>In-app</dd></div>
+        <div><dt>Foco</dt><dd>Flujo, prompt y dataset de prueba</dd></div>
+      </dl>
+    </header>
+
+    <!-- ===== Proceso ===== -->
+    <figure class="flujo vidrio revelar" aria-labelledby="flujo-titulo">
+      <figcaption id="flujo-titulo" class="vidrio__etiqueta">El recorrido para crear un ahorro</figcaption>
+      <ol class="flujo__pasos">
+        <li class="flujo__paso">
+          <span class="flujo__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h6"/></svg></span>
+          <strong>Presentar</strong><span class="secundario">qué es y para qué sirve</span>
+        </li>
+        <li class="flujo__paso">
+          <span class="flujo__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h6M8 17h8"/></svg></span>
+          <strong>Pedir los datos</strong><span class="secundario">y validarlos</span>
+        </li>
+        <li class="flujo__paso">
+          <span class="flujo__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V6M16 20v-8M22 20H2"/></svg></span>
+          <strong>Simular</strong><span class="secundario">el rendimiento según el plazo</span>
+        </li>
+        <li class="flujo__paso">
+          <span class="flujo__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/><path d="m9 14 2 2 4-4"/></svg></span>
+          <strong>Confirmar</strong><span class="secundario">condiciones y resumen</span>
+        </li>
+        <li class="flujo__paso flujo__paso--final">
+          <span class="flujo__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
+          <strong>Ahorro creado</strong><span class="secundario">primer débito hecho</span>
+        </li>
+      </ol>
+    </figure>
+
+    <!-- ===== 1. El problema ===== -->
+    <section class="caso__bloque" aria-labelledby="t-problema">
+      <p class="etiqueta">01 · El problema</p>
+      <h2 id="t-problema" class="caso__h2">Muchos datos, muchas formas de abandonar</h2>
+      <div class="caso__texto">
+        <p>
+          Crear un ahorro programado pide varios datos: un nombre, un monto, un
+          plazo, una fecha de débito y la aceptación de las condiciones. Cada uno
+          puede fallar, y cada error es una oportunidad de que la persona abandone.
+        </p>
+        <p>
+          El desafío era que el agente llegara hasta el final sin sonar a
+          formulario: que explicara, validara y corrigiera como lo haría una
+          persona.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== 2. El diseño ===== -->
+    <section class="caso__bloque" aria-labelledby="t-diseno">
+      <p class="etiqueta">02 · El diseño</p>
+      <h2 id="t-diseno" class="caso__h2">Siempre una salida</h2>
+      <div class="caso__texto">
+        <p>
+          Si la persona no quiere seguir, el agente la devuelve al ruteador. Si
+          tiene dudas, la deriva a la base de conocimiento. Y si sigue, la guía
+          hasta crear el ahorro.
+        </p>
+        <p>
+          Puede darle todos los datos en un solo mensaje, y el agente detecta cuál
+          falta. Y en cualquier momento puede pedirle que cambie uno, como el nombre
+          del ahorro, sin empezar de nuevo. Con un tono cercano y sin tecnicismos, cada error
+          del sistema se traduce en algo que la persona puede hacer. Estos son tres
+          momentos clave del recorrido:
+        </p>
+      </div>
+      <div class="escenarios">
+        <article class="vidrio revelar">
+          <p class="vidrio__etiqueta">Cuando un dato no sirve</p>
+          <h3 class="vidrio__dato">Corregir sin retar</h3>
+          <div class="chat chat--mini">
+            <p class="chat__burbuja chat__burbuja--usuario">Vacaciones con mis amigos en la playa 🏖️</p>
+            <p class="chat__burbuja chat__burbuja--agente">¡Buen plan! El nombre es un poco largo. Probá con uno más corto, sin emojis.</p>
+          </div>
+        </article>
+        <article class="vidrio revelar">
+          <p class="vidrio__etiqueta">Antes de confirmar</p>
+          <h3 class="vidrio__dato">Mostrar el rendimiento</h3>
+          <div class="chat chat--mini">
+            <p class="chat__burbuja chat__burbuja--agente">Con un plazo de 12 meses, tu ahorro rinde un 6% anual. ¿Seguimos o querés cambiar algo?</p>
+            <p class="chat__burbuja chat__burbuja--usuario">Cambiemos el plazo</p>
+          </div>
+        </article>
+        <article class="vidrio revelar">
+          <p class="vidrio__etiqueta">Cuando el sistema responde con error</p>
+          <h3 class="vidrio__dato">Traducir el error</h3>
+          <div class="chat chat--mini">
+            <p class="chat__burbuja chat__burbuja--agente">Tu saldo no alcanza para este monto. Probá con uno menor o cargá dinero en tu cuenta.</p>
+          </div>
+        </article>
+      </div>
+      <p class="caso__nota secundario">Tasa de ejemplo, no es la real.</p>
+    </section>
+
+    <!-- ===== 3. El prompt ===== -->
+    <section class="caso__bloque" aria-labelledby="t-prompt">
+      <p class="etiqueta">03 · El prompt</p>
+      <h2 id="t-prompt" class="caso__h2">Un prompt construido por capas</h2>
+      <div class="caso__texto">
+        <p>
+          Colaboré en la construcción del prompt del agente. Lo armamos por capas,
+          para que cada parte tuviera una sola función y fuera fácil de ajustar sin
+          romper el resto.
+        </p>
+      </div>
+      <ol class="prompt-capas">
+        <li class="vidrio revelar"><span class="prompt-capas__num">1</span><strong>Rol</strong><span class="secundario">Quién es el agente y cuál es su objetivo.</span></li>
+        <li class="vidrio revelar"><span class="prompt-capas__num">2</span><strong>Contexto funcional</strong><span class="secundario">Qué necesita para crear el ahorro.</span></li>
+        <li class="vidrio revelar"><span class="prompt-capas__num">3</span><strong>Lógica y reglas de negocio</strong><span class="secundario">Qué hacer en cada paso, con cada dato válido o inválido.</span></li>
+        <li class="vidrio revelar"><span class="prompt-capas__num">4</span><strong>Respuestas del sistema</strong><span class="secundario">Cómo traducir cada resultado de la API en un mensaje claro.</span></li>
+        <li class="vidrio revelar"><span class="prompt-capas__num">5</span><strong>Tono</strong><span class="secundario">Cercano, empático y sin tecnicismos.</span></li>
+      </ol>
+    </section>
+
+    <!-- ===== 4. Cómo lo validamos ===== -->
+    <section class="caso__bloque" aria-labelledby="t-validacion">
+      <p class="etiqueta">04 · Cómo lo validamos</p>
+      <h2 id="t-validacion" class="caso__h2">Un dataset de conversaciones generado con IA</h2>
+      <div class="caso__texto">
+        <p>
+          Para probarlo, armé los datasets de conversaciones con mi
+          asistente de datasets, una IA que genera casos de prueba para cada camino
+          posible del flujo. Además de los escenarios que definí, le pedí que
+          propusiera combinaciones nuevas que no se me habían ocurrido. Antes de salir, validamos todo en LangSmith.
+        </p>
+      </div>
+      <div class="vidrio dataset revelar">
+        <p class="vidrio__etiqueta">Qué cubre el dataset</p>
+        <ol class="dataset__dominios">
+          <li class="dataset__dominio--primero">Camino feliz</li>
+          <li>Datos inválidos</li>
+          <li>Cambios antes de confirmar</li>
+          <li>Condiciones no aceptadas</li>
+          <li>Errores del sistema</li>
+          <li>Derivaciones al ruteador y al RAG</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 5. Lo que aprendí ===== -->
+    <section class="caso__bloque" aria-labelledby="t-aprendi">
+      <p class="etiqueta">05 · Lo que aprendí</p>
+      <h2 id="t-aprendi" class="caso__cita">“Una transacción no tiene que sentirse como un formulario: la persona habla como quiere y el agente se ordena.”</h2>
+    </section>
+
+    <nav class="caso__pie" aria-label="Más casos">
+      <a class="boton boton--borde" href="index.html#proyectos"><span aria-hidden="true">←</span> Volver a proyectos</a>
+      <a class="boton boton--borde" href="caso-soporte.html">Siguiente caso <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+
+  <footer class="pie">
+    <p>© 2026 Walter Mazzella Arleo</p>
+    <p>Diseñado para cumplir WCAG 2.2 AA.</p>
+  </footer>
+
+  <script src="script.js?v=20261211j"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+// ===== Modo claro / oscuro =====
+const raiz = document.documentElement;
+const botonTema = document.querySelector('.tema');
+let temaGuardado = null;
+try { temaGuardado = localStorage.getItem('tema'); } catch (e) {}
+const prefiereClaro = window.matchMedia('(prefers-color-scheme: light)').matches;
+
+function aplicarTema(tema) {
+  raiz.dataset.tema = tema;
+  const claro = tema === 'claro';
+  botonTema.setAttribute('aria-pressed', String(claro));
+  botonTema.setAttribute('aria-label', claro ? 'Activar modo oscuro' : 'Activar modo claro');
+}
+aplicarTema(temaGuardado || (prefiereClaro ? 'claro' : 'oscuro'));
+
+botonTema.addEventListener('click', () => {
+  const nuevo = raiz.dataset.tema === 'claro' ? 'oscuro' : 'claro';
+  aplicarTema(nuevo);
+  try { localStorage.setItem('tema', nuevo); } catch (e) {}
+});
+
+// ===== Aparición al hacer scroll =====
+const observarRevelar = new IntersectionObserver((entradas) => {
+  entradas.forEach((e) => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observarRevelar.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.revelar').forEach((el) => observarRevelar.observe(el));
+
+// ===== Proyectos: la imagen fija cambia según el texto activo =====
+const pasos = document.querySelectorAll('.historia__paso');
+const imagenes = document.querySelectorAll('.historia__imagen');
+const observarPasos = new IntersectionObserver((entradas) => {
+  entradas.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const id = e.target.dataset.proyecto;
+    pasos.forEach((p) => p.classList.toggle('activo', p === e.target));
+    imagenes.forEach((img) => img.classList.toggle('activa', img.dataset.proyecto === id));
+  });
+}, { rootMargin: '-45% 0px -45% 0px' });
+pasos.forEach((p) => observarPasos.observe(p));
+
+// ===== Progreso de capítulos =====
+const capitulos = [...document.querySelectorAll('.capitulo')];
+const enlacesCap = document.querySelectorAll('.progreso a');
+const relleno = document.querySelector('.progreso__relleno');
+
+function actualizarProgreso() {
+  if (!relleno || !capitulos.length) return;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  relleno.style.height = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+
+  const medio = window.innerHeight / 2;
+  let actual = capitulos[0].id;
+  capitulos.forEach((c) => {
+    if (c.getBoundingClientRect().top <= medio) actual = c.id;
+  });
+  enlacesCap.forEach((a) => {
+    if (a.dataset.cap === actual) a.setAttribute('aria-current', 'step');
+    else a.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', actualizarProgreso, { passive: true });
+actualizarProgreso();
+
+// ---------- Foto animada de la portada: tiras + flash ----------
+(() => {
+  const lienzo = document.getElementById('foto-flash');
+  if (!lienzo) return;
+  const fotos = ['img/wal-1-recorte.png', 'img/wal-2-recorte.png', 'img/wal-3-recorte.png'];
+  fotos.forEach(f => { new Image().src = f; });
+  const azar = (a, b) => Math.random() * (b - a) + a;
+  const elegir = () => fotos[Math.floor(Math.random() * fotos.length)];
+  const N = 8;
+  const tiras = [];
+  for (let k = 0; k < N; k++) {
+    const t = document.createElement('div');
+    t.className = 'foto-flash__tira';
+    const img = document.createElement('img');
+    img.alt = ''; img.src = fotos[0];
+    t.appendChild(img);
+    lienzo.insertBefore(t, lienzo.firstChild);
+    tiras.push({ t, img, k });
+  }
+  function ubicar() {
+    const h = lienzo.clientHeight;
+    tiras.forEach(({ t, img, k }) => {
+      t.style.top = (k * h / N) + 'px';
+      t.style.height = (h / N + 1) + 'px';
+      img.style.height = h + 'px';
+      img.style.top = -(k * h / N) + 'px';
+    });
+  }
+  ubicar();
+  new ResizeObserver(ubicar).observe(lienzo);
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let base = 0, cuadro = 0;
+  setInterval(() => {
+    cuadro++;
+    // Cada 4 cuadros la foto se rearma entera; en el medio, se parte en pedazos
+    if (cuadro % 4 === 0) {
+      base = (base + 1) % fotos.length;
+      tiras.forEach(s => { s.img.src = fotos[base]; s.t.style.transform = 'none'; });
+    } else {
+      const cuantas = 2 + Math.floor(Math.random() * 4);
+      for (let n = 0; n < cuantas; n++) {
+        const s = tiras[Math.floor(Math.random() * N)];
+        s.img.src = elegir();
+        s.t.style.transform = `translateX(${azar(-40, 40)}px)`;
+      }
+    }
+    // Flash: 1 cada 8 cuadros (~1 por segundo), por debajo del límite de 3 por segundo
+    if (cuadro % 8 === 0) {
+      lienzo.classList.add('flash');
+      setTimeout(() => lienzo.classList.remove('flash'), 90);
+    }
+  }, 130);
+})();
+
+/* ===== Ampliar pantallas (caso 04) ===== */
+(() => {
+  const pantallas = document.querySelectorAll('.pantalla');
+  if (!pantallas.length) return;
+  const capa = document.createElement('div');
+  capa.className = 'lupa';
+  capa.setAttribute('role', 'dialog');
+  capa.setAttribute('aria-modal', 'true');
+  capa.setAttribute('aria-label', 'Pantalla ampliada');
+  capa.hidden = true;
+  capa.innerHTML = '<button class="lupa__cerrar" type="button" aria-label="Cerrar">×</button><div class="lupa__contenido"></div>';
+  document.body.appendChild(capa);
+  const contenido = capa.querySelector('.lupa__contenido');
+  const cerrarBtn = capa.querySelector('.lupa__cerrar');
+  let origen = null;
+
+  const abrir = (p) => {
+    origen = p;
+    contenido.innerHTML = '';
+    const copia = p.querySelector('figure').cloneNode(true);
+    contenido.appendChild(copia);
+    contenido.style.zoom = Math.min(1.4, (window.innerHeight - 80) / 650, (window.innerWidth - 40) / 300);
+    capa.hidden = false;
+    document.body.style.overflow = 'hidden';
+    cerrarBtn.focus();
+  };
+  const cerrar = () => {
+    capa.hidden = true;
+    document.body.style.overflow = '';
+    if (origen) origen.focus();
+  };
+
+  pantallas.forEach((p) => {
+    p.tabIndex = 0;
+    p.setAttribute('role', 'button');
+    p.setAttribute('aria-label', 'Ampliar pantalla: ' + (p.querySelector('figure').getAttribute('aria-label') || ''));
+    p.addEventListener('click', () => abrir(p));
+    p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(p); } });
+  });
+  capa.addEventListener('click', (e) => { if (e.target === capa || e.target === cerrarBtn) cerrar(); });
+  document.addEventListener('keydown', (e) => {
+    if (capa.hidden) return;
+    if (e.key === 'Escape') cerrar();
+    if (e.key === 'Tab') { e.preventDefault(); cerrarBtn.focus(); }
+  });
+})();
+
+/* Menú hamburguesa (celular) */
+(function () {
+  const menu = document.querySelector('.menu');
+  const lista = menu && menu.querySelector('.menu__links');
+  if (!lista) return;
+  lista.id = 'menu-links';
+  const boton = document.createElement('button');
+  boton.type = 'button';
+  boton.className = 'menu__abrir';
+  boton.setAttribute('aria-expanded', 'false');
+  boton.setAttribute('aria-controls', 'menu-links');
+  boton.setAttribute('aria-label', 'Abrir menú');
+  boton.innerHTML = '<span aria-hidden="true"></span>';
+  menu.querySelector('.tema').after(boton);
+
+  function abrir(si) {
+    menu.classList.toggle('menu--abierto', si);
+    boton.setAttribute('aria-expanded', String(si));
+    boton.setAttribute('aria-label', si ? 'Cerrar menú' : 'Abrir menú');
+  }
+  boton.addEventListener('click', () => abrir(!menu.classList.contains('menu--abierto')));
+  lista.addEventListener('click', (e) => { if (e.target.closest('a')) abrir(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('menu--abierto')) { abrir(false); boton.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) abrir(false); });
+})();

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Walter Mazzella Arleo · Conversational AI Designer</title>
+  <meta name="claude:search" content="Portfolio personal de un Conversational AI Designer, contado como una historia con scroll en capítulos. Muestra una portada con foto animada, sobre mí, cuatro casos de diseño conversacional para banca con páginas propias, datos personales y contacto. Estética nocturna con fondo degradado y tarjetas de vidrio." />
+  <meta name="description" content="Portfolio de Walter Mazzella Arleo, Conversational AI Designer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261211j" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- Fondo aurora (decorativo) -->
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora__luz aurora__luz--1"></span>
+    <span class="aurora__luz aurora__luz--2"></span>
+    <span class="aurora__luz aurora__luz--3"></span>
+  </div>
+
+  <!-- ============ MENÚ ============ -->
+  <header class="menu">
+    <a class="menu__nombre" href="#hola">Walter Mazzella Arleo<span class="menu__rol"> · Conversational AI Designer</span></a>
+    <nav aria-label="Principal">
+      <ul class="menu__links">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#datos">Curiosidades</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="tema" type="button" aria-pressed="false" aria-label="Activar modo claro">
+      <span aria-hidden="true">◐</span>
+    </button>
+  </header>
+
+  <!-- ============ PROGRESO DE CAPÍTULOS ============ -->
+  <nav class="progreso" aria-label="Capítulos">
+    <div class="progreso__linea" aria-hidden="true"><span class="progreso__relleno"></span></div>
+    <ol>
+      <li><a href="#hola" data-cap="hola">Hola</a></li>
+      <li><a href="#sobre-mi" data-cap="sobre-mi">Sobre mí</a></li>
+      <li><a href="#proyectos" data-cap="proyectos">Proyectos</a></li>
+      <li><a href="#datos" data-cap="datos">Curiosidades</a></li>
+      <li><a href="#contacto" data-cap="contacto">Contacto</a></li>
+    </ol>
+  </nav>
+
+  <main id="contenido">
+
+    <!-- ============ CAPÍTULO 1 · HOLA ============ -->
+    <section id="hola" class="capitulo portada" aria-labelledby="titulo-hola">
+      <div class="portada__grilla">
+        <div>
+          <p class="etiqueta revelar">Capítulo 1 · Hola</p>
+          <h1 id="titulo-hola" class="portada__titulo revelar">Buenas,<br />acá Wal.</h1>
+          <p class="portada__rol revelar">Conversational AI Designer</p>
+          <p class="portada__bajada revelar">
+            Diseño agentes de IA de punta a punta:
+            cómo piensan, qué saben y cómo hablan.
+          </p>
+          <p class="portada__ubicacion revelar">Buenos Aires, Argentina</p>
+        </div>
+        <figure class="portada__foto vidrio revelar">
+          <!-- Foto animada: script.js arma las tiras dentro de #foto-flash -->
+          <div class="foto-flash" id="foto-flash" role="img" aria-label="Foto de Walter Mazzella Arleo">
+            <div class="foto-flash__grano"></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ CAPÍTULO 2 · SOBRE MÍ ============ -->
+    <section id="sobre-mi" class="capitulo dividido" aria-labelledby="titulo-sobre-mi">
+      <div class="dividido__fijo">
+        <p class="etiqueta">Capítulo 2 · Sobre mí</p>
+        <h2 id="titulo-sobre-mi" class="titulo">De dónde vengo</h2>
+        <p class="secundario">
+          Hace casi 5 años que diseño experiencias conversacionales, y mi recorrido
+          acompañó la evolución de los chatbots: de los flujos guiados a la IA
+          generativa. Lo que me mueve es transformar reglas de negocio complejas
+          en conversaciones simples, humanas y empáticas.
+        </p>
+      </div>
+      <div class="dividido__pasos">
+        <article class="vidrio paso revelar">
+          <p class="vidrio__etiqueta">Mi recorrido</p>
+          <ol class="recorrido">
+            <li class="recorrido__item recorrido__item--actual"><strong>ITTI</strong><span class="secundario">Agentes de IA para banca</span></li>
+            <li class="recorrido__item"><strong>Telecom</strong><span class="secundario">Diseño de chatbots, identidad y prototipos</span></li>
+            <li class="recorrido__item"><strong>Bleett</strong><span class="secundario">Diseño de chatbots, diálogos y personalidad</span></li>
+          </ol>
+        </article>
+        <article class="vidrio paso revelar">
+          <p class="vidrio__etiqueta">Me especializo en</p>
+          <ul class="chips">
+            <li>Agentes de IA</li>
+            <li>Arquitectura multiagente</li>
+            <li>RAG</li>
+            <li lang="en">LLM Evaluation</li>
+            <li lang="en">Prompt engineering</li>
+            <li lang="en">Conversational Design System</li>
+            <li>Voz y tono</li>
+          </ul>
+        </article>
+        <article class="vidrio paso revelar">
+          <p class="vidrio__etiqueta">Trabajo con</p>
+          <ul class="chips">
+            <li>Figma</li><li>LangSmith</li><li>Postman</li><li>GitHub</li>
+            <li>Visual Studio</li><li>Botmaker</li><li>Yoizen</li>
+            <li>LivePerson</li><li>Kore.ai</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CAPÍTULO 3 · PROYECTOS ============ -->
+    <section id="proyectos" class="capitulo" aria-labelledby="titulo-proyectos">
+      <div class="proyectos__cabecera">
+        <p class="etiqueta">Capítulo 3 · Proyectos</p>
+        <h2 id="titulo-proyectos" class="titulo">Lo que hice</h2>
+        <p class="secundario">Casos reales, con decisiones, aprendizajes y resultados medibles.</p>
+      </div>
+
+      <div class="historia">
+        <!-- Imagen fija: cambia según el proyecto que estás leyendo -->
+        <div class="historia__visual" aria-hidden="true">
+          <div class="historia__marco vidrio">
+            <div class="historia__imagen historia__imagen--capas activa" data-proyecto="1">
+              <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice">
+                <defs><linearGradient id="ramas-fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F4B6E"/><stop offset="1" stop-color="#3A2D63"/></linearGradient></defs>
+                <rect width="300" height="300" fill="url(#ramas-fondo)"/>
+                <path d="M56 112h78a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12H84l-20 16v-16h-8a12 12 0 0 1-12-12v-40a12 12 0 0 1 12-12z" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+                <g fill="rgba(255,255,255,.45)"><circle cx="76" cy="144" r="5"/><circle cx="95" cy="144" r="5"/><circle cx="114" cy="144" r="5"/></g>
+                <g fill="none" stroke-width="2" stroke-linecap="round">
+                  <path d="M150 144 C 185 144, 190 88, 224 88" stroke="rgba(255,255,255,.35)"/>
+                  <path d="M150 144 C 185 144, 190 144, 224 144" stroke="#7FD1C7"/>
+                  <path d="M150 144 C 185 144, 190 200, 224 200" stroke="rgba(255,255,255,.35)"/>
+                </g>
+                <circle cx="240" cy="88" r="16" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+                <circle cx="240" cy="144" r="18" fill="rgba(127,209,199,.35)" stroke="#7FD1C7" stroke-width="2"/>
+                <circle cx="240" cy="200" r="16" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="historia__imagen historia__imagen--capas" data-proyecto="2">
+              <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice">
+                <defs><linearGradient id="capas-fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14504E"/><stop offset="1" stop-color="#3A2D63"/></linearGradient></defs>
+                <rect width="300" height="300" fill="url(#capas-fondo)"/>
+                <g stroke="rgba(255,255,255,.35)" stroke-width="1.5" transform="skewX(-20) translate(80 -16)">
+                  <rect x="40" y="200" width="170" height="44" rx="9" fill="rgba(255,255,255,.08)"/>
+                  <rect x="40" y="172" width="170" height="44" rx="9" fill="rgba(255,255,255,.1)"/>
+                  <rect x="40" y="144" width="170" height="44" rx="9" fill="rgba(255,255,255,.12)"/>
+                  <rect x="40" y="116" width="170" height="44" rx="9" fill="rgba(255,255,255,.14)"/>
+                  <rect x="40" y="88" width="170" height="44" rx="9" fill="rgba(127,209,199,.35)" stroke="#7FD1C7"/>
+                </g>
+              </svg>
+            </div>
+            <div class="historia__imagen historia__imagen--capas" data-proyecto="3">
+              <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice">
+                <defs><linearGradient id="ahorro-fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14504E"/><stop offset="1" stop-color="#3A2D63"/></linearGradient></defs>
+                <rect width="300" height="300" fill="url(#ahorro-fondo)"/>
+                <g stroke="rgba(255,255,255,.35)" stroke-width="1.5">
+                  <rect x="58" y="196" width="34" height="44" rx="8" fill="rgba(255,255,255,.08)"/>
+                  <rect x="108" y="166" width="34" height="74" rx="8" fill="rgba(255,255,255,.1)"/>
+                  <rect x="158" y="132" width="34" height="108" rx="8" fill="rgba(255,255,255,.13)"/>
+                  <rect x="208" y="92" width="34" height="148" rx="8" fill="rgba(127,209,199,.35)" stroke="#7FD1C7"/>
+                </g>
+              </svg>
+            </div>
+            <div class="historia__imagen historia__imagen--capas" data-proyecto="4">
+              <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice">
+                <defs><linearGradient id="soporte-fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14504E"/><stop offset="1" stop-color="#3A2D63"/></linearGradient></defs>
+                <rect width="300" height="300" fill="url(#soporte-fondo)"/>
+                <rect x="96" y="40" width="108" height="220" rx="20" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+                <circle cx="150" cy="104" r="26" fill="rgba(127,209,199,.35)" stroke="#7FD1C7" stroke-width="1.5"/>
+                <g stroke="rgba(255,255,255,.35)" stroke-width="1.5">
+                  <rect x="110" y="152" width="64" height="18" rx="9" fill="rgba(255,255,255,.12)"/>
+                  <rect x="110" y="178" width="80" height="18" rx="9" fill="rgba(255,255,255,.12)"/>
+                  <rect x="110" y="204" width="72" height="18" rx="9" fill="rgba(255,255,255,.12)"/>
+                </g>
+                <rect x="110" y="232" width="80" height="14" rx="7" fill="rgba(255,255,255,.22)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <ol class="historia__pasos">
+          <li class="historia__paso activo" data-proyecto="1">
+            <p class="etiqueta">01 · ITTI · Banca in-app</p>
+            <h3 class="historia__titulo">Clarification Agent: preguntar para entender</h3>
+            <p class="secundario">
+              Un agente desambiguador, transversal a todo el chatbot, que detecta cada
+              input ambiguo y lo clarifica con preguntas naturales para que el pedido
+              llegue al agente correcto.
+            </p>
+            <a class="enlace" href="caso-desambiguador.html">Leer el caso <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="historia__paso" data-proyecto="2">
+            <p class="etiqueta">02 · ITTI · Banca in-app</p>
+            <h3 class="historia__titulo">Base de conocimiento para RAG: ordenar lo que sabe un agente</h3>
+            <p class="secundario">
+              Curamos, auditamos y ordenamos con ayuda de agentes de IA la base de
+              conocimiento del banco, para que el asistente dé respuestas más precisas.
+            </p>
+            <a class="enlace" href="caso-rag.html">Leer el caso <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="historia__paso" data-proyecto="3">
+            <p class="etiqueta">03 · ITTI · Banca in-app</p>
+            <h3 class="historia__titulo">Agente de ahorro programado: una transacción que se siente como una conversación</h3>
+            <p class="secundario">
+              Un agente transaccional que acompaña a la persona a crear su ahorro
+              programado: le pide cada dato, le muestra cuánto rinde según el plazo y resuelve
+              cada error sin que tenga que empezar de nuevo.
+            </p>
+            <a class="enlace" href="caso-ahorro.html">Leer el caso <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="historia__paso" data-proyecto="4">
+            <p class="etiqueta">04 · ITTI · Banca in-app</p>
+            <h3 class="historia__titulo">Rediseño del asistente virtual: la ayuda empieza con una conversación</h3>
+            <p class="secundario">
+              Participé en el rediseño del asistente virtual de ueno bank, para que dejara
+              de ser un canal más y se convirtiera en la puerta de entrada a la ayuda.
+              Definí componentes y contenidos de la nueva interfaz y escribí el
+              onboarding que lo presenta.
+            </p>
+            <a class="enlace" href="caso-soporte.html">Leer el caso <span aria-hidden="true">→</span></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CAPÍTULO 4 · DATOS ============ -->
+    <section id="datos" class="capitulo" aria-labelledby="titulo-datos">
+      <p class="etiqueta">Capítulo 4 · Curiosidades</p>
+      <h2 id="titulo-datos" class="titulo">Lo que no dice mi LinkedIn</h2>
+      <p class="secundario">Lo que hago cuando no estoy diseñando, o cuando sigo diseñando sin darme cuenta.</p>
+      <div class="grilla-3">
+        <article class="vidrio revelar">
+          <div class="vidrio__imagen vidrio__imagen--ilustracion" role="img" aria-label="Ilustración de burbujas de chat bajo una lupa">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="dato1-fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14504E"/><stop offset="1" stop-color="#3A2D63"/></linearGradient></defs>
+              <rect width="400" height="300" fill="url(#dato1-fondo)"/>
+              <g stroke="rgba(255,255,255,.35)" stroke-width="1.5">
+                <rect x="70" y="60" width="170" height="44" rx="14" fill="rgba(255,255,255,.1)"/>
+                <rect x="160" y="124" width="170" height="44" rx="14" fill="rgba(255,255,255,.14)"/>
+                <rect x="70" y="188" width="150" height="44" rx="14" fill="rgba(255,255,255,.08)"/>
+              </g>
+              <g stroke="#7FD1C7" stroke-width="4" fill="rgba(127,209,199,.18)">
+                <circle cx="268" cy="146" r="44"/>
+                <path d="M300 178 L338 216" stroke-linecap="round" fill="none"/>
+              </g>
+            </svg>
+          </div>
+          <h3 class="vidrio__dato">Pruebo todos los chatbots que encuentro</h3>
+          <p class="secundario">Y casi siempre les encuentro algo para mejorar.</p>
+        </article>
+        <article class="vidrio revelar">
+          <div class="vidrio__imagen vidrio__imagen--ilustracion" role="img" aria-label="Ilustración de una burbuja de chat con un corazón y otra con borde en zigzag">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="dato2-fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14504E"/><stop offset="1" stop-color="#3A2D63"/></linearGradient></defs>
+              <rect width="400" height="300" fill="url(#dato2-fondo)"/>
+              <rect x="70" y="62" width="180" height="76" rx="18" fill="rgba(127,209,199,.22)" stroke="#7FD1C7" stroke-width="1.5"/>
+              <path d="M160 122 C136 106 128 94 136 84 C143 76 155 78 160 88 C165 78 177 76 184 84 C192 94 184 106 160 122 Z" fill="#7FD1C7"/>
+              <path d="M170 170 l14 -10 l12 10 l14 -10 l12 10 l14 -10 l12 10 l14 -10 l12 10 l14 -10 l12 10 v46 l-14 10 l-12 -10 l-14 10 l-12 -10 l-14 10 l-12 -10 l-14 10 l-12 -10 l-14 10 l-12 -10 z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="vidrio__dato">Le digo “gracias” a la IA</h3>
+          <p class="secundario">Por las dudas. Y cuando me enojo, a veces también le digo otras cosas.</p>
+        </article>
+        <article class="vidrio revelar">
+          <div class="vidrio__imagen vidrio__imagen--ilustracion" role="img" aria-label="Ilustración de una caja de vidrio con la tapa abierta y luz saliendo">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="dato3-fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14504E"/><stop offset="1" stop-color="#3A2D63"/></linearGradient></defs>
+              <rect width="400" height="300" fill="url(#dato3-fondo)"/>
+              <g stroke="#7FD1C7" stroke-width="3" stroke-linecap="round" opacity=".8">
+                <path d="M200 140 V86"/><path d="M170 144 L146 98"/><path d="M230 144 L254 98"/>
+              </g>
+              <rect x="130" y="158" width="140" height="88" rx="10" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+              <rect x="126" y="146" width="148" height="16" rx="6" fill="rgba(127,209,199,.3)" stroke="#7FD1C7" stroke-width="1.5" transform="rotate(-18 126 162)"/>
+            </svg>
+          </div>
+          <h3 class="vidrio__dato">Soy muy curioso</h3>
+          <p class="secundario">Si algo funciona, quiero saber cómo. Si no funciona, más.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CAPÍTULO 5 · CONTACTO ============ -->
+    <section id="contacto" class="capitulo contacto" aria-labelledby="titulo-contacto">
+      <p class="etiqueta revelar">Capítulo 5 · Fin (o el comienzo)</p>
+      <h2 id="titulo-contacto" class="contacto__titulo revelar">Escribime.</h2>
+      <p class="portada__bajada revelar">
+        Este portfolio termina acá, pero mi próximo agente todavía no empezó.
+        Puede ser en tu equipo o en tu proyecto.
+      </p>
+      <div class="contacto__links revelar">
+        <a class="boton" href="mailto:wlmazzella@gmail.com">wlmazzella@gmail.com</a>
+        <a class="boton boton--borde" href="https://www.linkedin.com/in/waltermazzella/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="solo-lector">(se abre en otra pestaña)</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>© 2026 Walter Mazzella Arleo</p>
+    <p>Diseñado para cumplir WCAG 2.2 AA.</p>
+  </footer>
+
+  <script src="script.js?v=20261211j"></script>
+</body>
+</html>

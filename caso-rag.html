@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Base de conocimiento para RAG: ordenar lo que sabe un agente · Walter Mazzella Arleo</title>
+  <meta name="description" content="Caso: cómo reestructuramos la base de conocimiento de ueno bank para un entorno RAG y el RES pasó del 47,8% al 74,6%." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261211j" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora__luz aurora__luz--1"></span>
+    <span class="aurora__luz aurora__luz--2"></span>
+    <span class="aurora__luz aurora__luz--3"></span>
+  </div>
+
+  <header class="menu">
+    <a class="menu__nombre" href="index.html">Walter Mazzella Arleo<span class="menu__rol"> · Conversational AI Designer</span></a>
+    <nav aria-label="Principal">
+      <ul class="menu__links">
+        <li><a href="index.html#sobre-mi">Sobre mí</a></li>
+        <li><a href="index.html#proyectos">Proyectos</a></li>
+        <li><a href="index.html#datos">Curiosidades</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="tema" type="button" aria-pressed="false" aria-label="Activar modo claro">
+      <span aria-hidden="true">◐</span>
+    </button>
+  </header>
+
+  <main id="contenido" class="caso">
+
+    <a class="caso__volver enlace" href="index.html#proyectos"><span aria-hidden="true">←</span> Volver a proyectos</a>
+
+    <!-- ===== Encabezado ===== -->
+    <header class="caso__cabecera">
+      <p class="etiqueta">02 · ITTI · Banca in-app</p>
+      <h1 class="caso__titulo">Base de conocimiento para RAG: ordenar lo que sabe un agente</h1>
+      <p class="caso__bajada secundario">
+        Curamos y reestructuramos la base de conocimiento de ueno bank para que
+        su asistente de IA encuentre siempre la respuesta correcta, en vez de
+        armar una por aproximación.
+      </p>
+      <dl class="caso__ficha vidrio">
+        <div><dt>Mi rol</dt><dd>Conversational AI Designer</dd></div>
+        <div><dt>Período</dt><dd>Marzo a julio de 2026</dd></div>
+        <div><dt>Canal</dt><dd>In-app</dd></div>
+        <div><dt>Foco</dt><dd>RAG, contenido y calidad</dd></div>
+      </dl>
+    </header>
+
+    <!-- ===== Proceso (portada visual del caso) ===== -->
+    <figure class="flujo vidrio revelar" aria-labelledby="flujo-titulo">
+      <figcaption id="flujo-titulo" class="vidrio__etiqueta">El proceso, asistido por agentes de IA</figcaption>
+      <ol class="flujo__pasos">
+        <li class="flujo__paso">
+          <span class="flujo__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v8"/><path d="M14 3v4h4"/><path d="M7 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h6"/><path d="M8 10h6M8 14h4"/><path d="m15 19 2 2 4-4"/></svg></span>
+          <strong>Curar</strong><span class="secundario">el contenido</span>
+        </li>
+        <li class="flujo__paso">
+          <span class="flujo__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <strong>Auditar</strong><span class="secundario">con una IA</span>
+        </li>
+        <li class="flujo__paso">
+          <span class="flujo__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg></span>
+          <strong>Ordenar</strong><span class="secundario">por etapa</span>
+        </li>
+        <li class="flujo__paso">
+          <span class="flujo__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/><path d="M8 10h4M10 8v4"/></svg></span>
+          <strong>Mejor recuperación</strong><span class="secundario">del contexto</span>
+        </li>
+        <li class="flujo__paso flujo__paso--final">
+          <span class="flujo__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
+          <strong>Respuestas más precisas</strong><span class="secundario">para cada persona</span>
+        </li>
+      </ol>
+    </figure>
+
+    <!-- ===== Resultados arriba, para quien lee rápido ===== -->
+    <section class="caso__bloque" aria-labelledby="t-impacto">
+      <h2 id="t-impacto" class="solo-lector">Resultados</h2>
+      <ul class="caso__cifras">
+        <li class="vidrio revelar">
+          <p class="caso__cifra">446 <span aria-hidden="true">→</span><span class="solo-lector">a</span> 753</p>
+          <p class="secundario">artículos publicados y curados</p>
+        </li>
+        <li class="vidrio revelar">
+          <p class="caso__cifra">47,8% <span aria-hidden="true">→</span><span class="solo-lector">a</span> 74,6%</p>
+          <p class="secundario">de RES</p>
+        </li>
+        <li class="vidrio revelar">
+          <p class="caso__cifra">Menos</p>
+          <p class="secundario">alucinaciones en las respuestas del asistente</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== 1. El problema ===== -->
+    <section class="caso__bloque" aria-labelledby="t-problema">
+      <p class="etiqueta">01 · El problema</p>
+      <h2 id="t-problema" class="caso__h2">Un agente es tan claro como lo que lee</h2>
+      <div class="caso__texto">
+        <p>
+          En RAG, el asistente responde con los fragmentos de la base de
+          conocimiento más parecidos a la consulta. Si un artículo es ambiguo o
+          mezcla temas, el modelo completa los huecos por aproximación, y ahí
+          aparecen las alucinaciones.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== 2. La idea ===== -->
+    <section class="caso__bloque" aria-labelledby="t-idea">
+      <p class="etiqueta">02 · La idea</p>
+      <h2 id="t-idea" class="caso__h2">Un viaje del héroe, pero bancario</h2>
+      <div class="caso__texto">
+        <p>
+          Adaptamos el Viaje del Héroe a la relación de las personas con el banco.
+          Cada artículo pasó a tener un lugar en una de cinco etapas:
+        </p>
+      </div>
+      <ol class="caso__viaje">
+        <li class="revelar"><span class="caso__paso-num">1</span><strong>Descubrimiento</strong><span class="secundario">Conoce el producto y lo evalúa.</span></li>
+        <li class="revelar"><span class="caso__paso-num">2</span><strong>Activación</strong><span class="secundario">Lo contrata y empieza a usarlo.</span></li>
+        <li class="revelar"><span class="caso__paso-num">3</span><strong>Operación</strong><span class="secundario">Lo usa en el día a día.</span></li>
+        <li class="revelar"><span class="caso__paso-num">4</span><strong>Mantenimiento</strong><span class="secundario">Resuelve problemas e incidencias.</span></li>
+        <li class="revelar"><span class="caso__paso-num">5</span><strong>Evolución</strong><span class="secundario">Mejora, cambia o amplía lo que tiene.</span></li>
+      </ol>
+    </section>
+
+    <!-- ===== 3. Cómo lo hicimos ===== -->
+    <section class="caso__bloque" aria-labelledby="t-como">
+      <p class="etiqueta">03 · Cómo lo hicimos</p>
+      <h2 id="t-como" class="caso__h2">Dos reglas y una IA que audita</h2>
+      <div class="caso__dos">
+        <article class="vidrio revelar">
+          <p class="vidrio__etiqueta">Regla 1</p>
+          <h3 class="vidrio__dato">Precisión semántica</h3>
+          <p class="secundario">
+            Cada artículo responde a una sola intención, con una sola lectura posible, para que el modelo no tenga que adivinar.
+          </p>
+        </article>
+        <article class="vidrio revelar">
+          <p class="vidrio__etiqueta">Regla 2</p>
+          <h3 class="vidrio__dato">Cobertura por etapa</h3>
+          <p class="secundario">
+            Cada etapa del viaje tiene la información que necesita, sin huecos donde el modelo improvise.
+          </p>
+        </article>
+      </div>
+      <div class="caso__texto">
+        <p>
+          Para sostenerlo en el tiempo, diseñamos una IA que audita la base de conocimiento y detecta qué etapas tienen poca cobertura.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== 4. Antes y después ===== -->
+    <section class="caso__bloque" aria-labelledby="t-ejemplo">
+      <p class="etiqueta">04 · En la práctica</p>
+      <h2 id="t-ejemplo" class="caso__h2">Un artículo, tres intenciones</h2>
+      <p class="caso__nota secundario">Ejemplo ilustrativo, no es contenido real del banco.</p>
+      <div class="caso__antes-despues">
+        <div class="vidrio revelar">
+          <p class="vidrio__etiqueta">Antes</p>
+          <p class="caso__articulo">Tarjeta de débito: cómo pedirla, activarla y qué hacer si la perdés</p>
+          <p class="secundario">Tres intenciones en un mismo texto. Si alguien pregunta “perdí la tarjeta”, el modelo recibe también cómo pedirla y cómo activarla.</p>
+        </div>
+        <span class="caso__flecha" aria-hidden="true">→</span>
+        <div class="vidrio revelar">
+          <p class="vidrio__etiqueta">Después</p>
+          <ul class="caso__articulos">
+            <li><span class="caso__etapa">Activación</span>Cómo pedir tu tarjeta de débito</li>
+            <li><span class="caso__etapa">Activación</span>Cómo activar tu tarjeta de débito</li>
+            <li><span class="caso__etapa">Mantenimiento</span>Qué hacer si perdiste tu tarjeta</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. Lo que aprendí ===== -->
+    <section class="caso__bloque" aria-labelledby="t-aprendi">
+      <p class="etiqueta">05 · Lo que aprendí</p>
+      <h2 id="t-aprendi" class="caso__cita">“Antes de diseñar cómo habla un agente, hay que ordenar lo que sabe.”</h2>
+    </section>
+
+    <nav class="caso__pie" aria-label="Más casos">
+      <a class="boton boton--borde" href="index.html#proyectos"><span aria-hidden="true">←</span> Volver a proyectos</a>
+      <a class="boton boton--borde" href="caso-ahorro.html">Siguiente caso <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+
+  <footer class="pie">
+    <p>© 2026 Walter Mazzella Arleo</p>
+    <p>Diseñado para cumplir WCAG 2.2 AA.</p>
+  </footer>
+
+  <script src="script.js?v=20261211j"></script>
+</body>
+</html>
