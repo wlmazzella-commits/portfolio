@@ -50,20 +50,38 @@ const relleno = document.querySelector('.progreso__relleno');
 
 function actualizarProgreso() {
   if (!relleno || !capitulos.length) return;
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  relleno.style.height = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
-
   const medio = window.innerHeight / 2;
-  let actual = capitulos[0].id;
-  capitulos.forEach((c) => {
-    if (c.getBoundingClientRect().top <= medio) actual = c.id;
+  let i = 0;
+  capitulos.forEach((c, n) => {
+    if (c.getBoundingClientRect().top <= medio) i = n;
   });
+  const actual = capitulos[i].id;
+
+  // La línea se llena capítulo por capítulo: llega hasta el nombre del capítulo
+  // actual y avanza hacia el siguiente a medida que se lee.
+  const linea = relleno.parentElement.getBoundingClientRect();
+  const finDe = (a) => a.getBoundingClientRect().bottom - linea.top;
+  const desde = finDe(enlacesCap[i]);
+  let hasta, avance;
+  if (i < capitulos.length - 1) {
+    hasta = finDe(enlacesCap[i + 1]);
+    // En el primer capítulo se cuenta desde arriba de todo, para que la línea arranque en "Hola"
+    const ini = i === 0 ? medio - window.scrollY : capitulos[i].getBoundingClientRect().top;
+    const fin = capitulos[i + 1].getBoundingClientRect().top;
+    avance = (medio - ini) / (fin - ini);
+  } else {
+    hasta = desde; // el último capítulo ya llega al final de la línea
+    avance = 0;
+  }
+  avance = Math.min(1, Math.max(0, avance));
+  relleno.style.height = (desde + (hasta - desde) * avance) + 'px';
   enlacesCap.forEach((a) => {
     if (a.dataset.cap === actual) a.setAttribute('aria-current', 'step');
     else a.removeAttribute('aria-current');
   });
 }
 window.addEventListener('scroll', actualizarProgreso, { passive: true });
+window.addEventListener('resize', actualizarProgreso);
 actualizarProgreso();
 
 // ---------- Foto animada de la portada: tiras + flash ----------
@@ -204,7 +222,14 @@ actualizarProgreso();
     const seccion = document.getElementById(id);
     if (!seccion || !menu) return false;
     const ancla = seccion.querySelector('.etiqueta') || seccion;
-    const y = ancla.getBoundingClientRect().top + window.scrollY - (menu.getBoundingClientRect().bottom + 28);
+    // Si el título está fijo (sticky), se mide en su lugar real y no donde quedó pegado
+    const fijos = [];
+    for (let el = ancla; el && el !== seccion.parentElement; el = el.parentElement) {
+      if (getComputedStyle(el).position === 'sticky') { fijos.push(el); el.style.position = 'static'; }
+    }
+    const arriba = ancla.getBoundingClientRect().top;
+    fijos.forEach((el) => { el.style.position = ''; });
+    const y = arriba + window.scrollY - (menu.getBoundingClientRect().bottom + 28);
     const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: Math.max(0, y), behavior: suave && !reducir ? 'smooth' : 'auto' });
     return true;
