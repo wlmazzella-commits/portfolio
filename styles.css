@@ -881,7 +881,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .mas-uno { flex-wrap: wrap; }
 .mas-uno__reacciones { display: flex; gap: 8px; }
 .mas-uno__btn span { font-size: 1rem; line-height: 1; }
-.mas-uno__msg { margin: 0; font-size: .9rem; color: var(--texto); }
+.mas-uno__msg { margin: 0; font-size: .9rem; color: var(--secundario); }
 /* El mensaje siempre ocupa 2 renglones (aunque esté vacío): así los emojis
    no se mueven al aparecer un texto, en ninguna de las tarjetas */
 .mas-uno__msg { flex-basis: 100%; line-height: 1.45; min-height: calc(2 * 1.45em); }
