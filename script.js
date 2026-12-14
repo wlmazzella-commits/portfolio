@@ -10,6 +10,9 @@ function aplicarTema(tema) {
   const claro = tema === 'claro';
   botonTema.setAttribute('aria-pressed', String(claro));
   botonTema.setAttribute('aria-label', claro ? 'Activar modo oscuro' : 'Activar modo claro');
+  // El ícono de la pestaña acompaña el modo de la web
+  const icono = document.getElementById('icono');
+  if (icono) icono.href = claro ? 'img/icono-claro.png' : 'img/icono-oscuro.png';
 }
 aplicarTema(temaGuardado || (prefiereClaro ? 'claro' : 'oscuro'));
 
