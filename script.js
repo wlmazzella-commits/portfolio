@@ -225,10 +225,10 @@ actualizarProgreso();
     // Si el título está fijo (sticky), se mide en su lugar real y no donde quedó pegado
     const fijos = [];
     for (let el = ancla; el && el !== seccion.parentElement; el = el.parentElement) {
-      if (getComputedStyle(el).position === 'sticky') { fijos.push(el); el.style.position = 'static'; }
+      if (getComputedStyle(el).position === 'sticky') { fijos.push([el, el.style.transform]); el.style.position = 'static'; el.style.transform = 'none'; }
     }
     const arriba = ancla.getBoundingClientRect().top;
-    fijos.forEach((el) => { el.style.position = ''; });
+    fijos.forEach(([el, t]) => { el.style.position = ''; el.style.transform = t; });
     const y = arriba + window.scrollY - (menu.getBoundingClientRect().bottom + 28);
     const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: Math.max(0, y), behavior: suave && !reducir ? 'smooth' : 'auto' });
@@ -297,3 +297,28 @@ document.querySelectorAll('.mas-uno__btn').forEach((boton) => {
     }
   });
 });
+
+// Proyectos: al final de la sección, el título fijo sube junto con la imagen fija,
+// así la imagen no le pasa por encima
+(() => {
+  const cabecera = document.querySelector('.proyectos__cabecera');
+  const visual = document.querySelector('#proyectos .historia__visual');
+  if (!cabecera || !visual) return;
+  let pendiente = false;
+  function acompanar() {
+    pendiente = false;
+    if (getComputedStyle(cabecera).position !== 'sticky') { cabecera.style.transform = ''; return; }
+    const topeImagen = parseFloat(getComputedStyle(visual).top);
+    const topeTitulo = parseFloat(getComputedStyle(cabecera).top);
+    const subio = Math.min(0, visual.getBoundingClientRect().top - topeImagen); // cuánto subió la imagen
+    const actual = new DOMMatrixReadOnly(getComputedStyle(cabecera).transform).m42;
+    const natural = cabecera.getBoundingClientRect().top - actual; // dónde estaría el título sin moverlo
+    // Si la imagen no subió (todavía no llegamos al final), el título va en su lugar normal
+    const deseado = subio < 0 ? Math.min(natural, topeTitulo + subio) : natural;
+    cabecera.style.transform = deseado < natural ? `translateY(${deseado - natural}px)` : '';
+  }
+  const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(acompanar); } };
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  acompanar();
+})();
