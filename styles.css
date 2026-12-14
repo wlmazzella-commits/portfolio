@@ -878,5 +878,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 .mas-uno__btn:active { transform: scale(.94); }
 .mas-uno__btn[aria-pressed="true"] { background: var(--boton-fondo); color: var(--boton-texto); border-color: var(--boton-fondo); }
+.mas-uno { flex-wrap: wrap; }
+.mas-uno__reacciones { display: flex; gap: 8px; }
+.mas-uno__btn span { font-size: 1rem; line-height: 1; }
 .mas-uno__msg { margin: 0; font-size: .9rem; color: var(--texto); }
-@media (prefers-reduced-motion: reduce) { .mas-uno__btn { transition: none; } }
+/* El mensaje siempre ocupa 2 renglones (aunque esté vacío): así los emojis
+   no se mueven al aparecer un texto, en ninguna de las tarjetas */
+.mas-uno__msg { flex-basis: 100%; line-height: 1.45; min-height: calc(2 * 1.45em); }
+@media (max-width: 560px) { .mas-uno__msg { min-height: calc(3 * 1.45em); } } /* en celular las tarjetas son angostas */@media (prefers-reduced-motion: reduce) { .mas-uno__btn { transition: none; } }

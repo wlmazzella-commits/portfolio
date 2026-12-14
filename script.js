@@ -280,13 +280,20 @@ document.addEventListener('copy', () => {
   obs.observe(correo);
 })();
 
-// Curiosidades: botón +1
+// Curiosidades: reacciones (+1, ❤️, 😂)
 document.querySelectorAll('.mas-uno__btn').forEach((boton) => {
-  const mensaje = boton.nextElementSibling;
+  const grupo = boton.closest('.mas-uno');
+  const mensaje = grupo.querySelector('.mas-uno__msg');
   boton.addEventListener('click', () => {
+    // Una sola reacción por curiosidad: elegir otra reemplaza a la anterior; tocar la misma la quita
     const activo = boton.getAttribute('aria-pressed') !== 'true';
+    grupo.querySelectorAll('.mas-uno__btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
     boton.setAttribute('aria-pressed', String(activo));
     mensaje.textContent = activo ? boton.dataset.mensaje : '';
-    if (activo && window.umami) umami.track('+1 Curiosidades', { curiosidad: boton.dataset.curiosidad });
+    if (activo && window.umami) {
+      const reaccion = boton.dataset.reaccion || '+1';
+      if (reaccion === '+1') umami.track('+1 Curiosidades', { curiosidad: boton.dataset.curiosidad });
+      else umami.track('Reacción Curiosidades', { curiosidad: boton.dataset.curiosidad, reaccion });
+    }
   });
 });
