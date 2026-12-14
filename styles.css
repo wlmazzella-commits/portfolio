@@ -454,6 +454,18 @@ ul, ol { list-style: none; }
   /* Quedan fijos en el mismo lugar donde los deja el índice (lo calcula script.js) */
   .proyectos__cabecera { position: sticky; top: var(--tope-proyectos, 84px); z-index: 2; padding-bottom: 8px; }
   #proyectos .historia__visual { top: var(--tope-imagen, calc(24vh + 70px)); }
+  /* La bajada ocupa solo el ancho de la columna de la imagen, para no chocar con el texto del caso */
+  .proyectos__cabecera .secundario { max-width: calc((100% - 64px) / 2); }
+  /* El último caso se queda fijo junto a la imagen un rato antes de que se vaya la sección
+     (la misma distancia de scroll que separa a los demás casos) */
+  /* Cada caso hace una pausa breve: se queda quieto al lado de la imagen antes de dar paso al siguiente,
+     bajando y subiendo. La pausa es la misma separación que ya había entre casos (48vh). */
+  #proyectos { --pausa: 48vh; }
+  #proyectos .historia__paso { min-height: calc(52vh + var(--pausa)); margin-bottom: 0; justify-content: flex-start; }
+  #proyectos .historia__fijo {
+    position: sticky; top: var(--tope-imagen, calc(24vh + 70px)); min-height: 52vh;
+    display: flex; flex-direction: column; justify-content: center;
+  }
 }
 .menu__rol { font-weight: 400; color: var(--secundario); }
 @media (max-width: 600px) { .menu__rol { display: none; } }

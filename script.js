@@ -36,15 +36,44 @@ document.querySelectorAll('.revelar').forEach((el) => observarRevelar.observe(el
 // ===== Proyectos: la imagen fija cambia según el texto activo =====
 const pasos = document.querySelectorAll('.historia__paso');
 const imagenes = document.querySelectorAll('.historia__imagen');
-const observarPasos = new IntersectionObserver((entradas) => {
-  entradas.forEach((e) => {
-    if (!e.isIntersecting) return;
-    const id = e.target.dataset.proyecto;
-    pasos.forEach((p) => p.classList.toggle('activo', p === e.target));
-    imagenes.forEach((img) => img.classList.toggle('activa', img.dataset.proyecto === id));
+// El caso activo es el último que llegó a la altura del centro de la imagen
+// (en celular, donde no hay imagen fija, se usa el centro de la pantalla)
+const visualCasos = document.querySelector('#proyectos .historia__visual');
+let pendienteCaso = false;
+function marcarCaso() {
+  pendienteCaso = false;
+  if (!pasos.length) return;
+  let centro = window.innerHeight / 2;
+  if (visualCasos && getComputedStyle(visualCasos).display !== 'none' && getComputedStyle(visualCasos).position === 'sticky') {
+    const v = visualCasos.getBoundingClientRect();
+    centro = v.top + v.height / 2;
+  }
+  let activo = pasos[0];
+  pasos.forEach((p) => { if (p.getBoundingClientRect().top <= centro) activo = p; });
+  const id = activo.dataset.proyecto;
+  pasos.forEach((p) => p.classList.toggle('activo', p === activo));
+  imagenes.forEach((img) => img.classList.toggle('activa', img.dataset.proyecto === id));
+  fundirCasos();
+}
+// En compu, cada caso se ve entero mientras está quieto al lado de la imagen y se va
+// desvaneciendo a medida que se aleja: el que se va y el que llega se cruzan, nunca queda vacío
+function fundirCasos() {
+  const fijos = [...pasos].map((p) => p.querySelector('.historia__fijo'));
+  const enCompu = visualCasos && fijos[0] && getComputedStyle(fijos[0]).position === 'sticky';
+  pasos.forEach((p, n) => {
+    if (!enCompu) { p.style.opacity = ''; p.style.transition = ''; p.style.pointerEvents = ''; return; }
+    const v = visualCasos.getBoundingClientRect();
+    const distancia = Math.abs(fijos[n].getBoundingClientRect().top - v.top);
+    const o = Math.max(0, 1 - distancia / v.height);
+    p.style.transition = 'none';
+    p.style.opacity = o.toFixed(3);
+    p.style.pointerEvents = o > 0.5 ? '' : 'none';
   });
-}, { rootMargin: '-45% 0px -45% 0px' });
-pasos.forEach((p) => observarPasos.observe(p));
+}
+const pedirCaso = () => { if (!pendienteCaso) { pendienteCaso = true; requestAnimationFrame(marcarCaso); } };
+window.addEventListener('scroll', pedirCaso, { passive: true });
+window.addEventListener('resize', pedirCaso);
+marcarCaso();
 
 // ===== Progreso de capítulos =====
 const capitulos = [...document.querySelectorAll('.capitulo')];
