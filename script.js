@@ -307,9 +307,23 @@ document.querySelectorAll('.mas-uno__btn').forEach((boton) => {
   const cabecera = document.querySelector('.proyectos__cabecera');
   const visual = document.querySelector('#proyectos .historia__visual');
   if (!cabecera || !visual) return;
+  const seccion = document.getElementById('proyectos');
+  const historia = seccion.querySelector('.historia');
+  const barra = document.querySelector('.menu');
+  // El título y la imagen quedan fijos justo donde los deja el índice:
+  // el título a 28px debajo del menú (igual que al tocar el índice) y la imagen a su distancia de siempre
+  function topes() {
+    if (!barra || !historia) return;
+    const tope = barra.getBoundingClientRect().bottom + 28;
+    const distancia = historia.getBoundingClientRect().top - seccion.getBoundingClientRect().top
+      - parseFloat(getComputedStyle(seccion).paddingTop);
+    document.documentElement.style.setProperty('--tope-proyectos', tope + 'px');
+    document.documentElement.style.setProperty('--tope-imagen', (tope + distancia) + 'px');
+  }
   let pendiente = false;
   function acompanar() {
     pendiente = false;
+    topes();
     if (getComputedStyle(cabecera).position !== 'sticky') { cabecera.style.transform = ''; return; }
     const topeImagen = parseFloat(getComputedStyle(visual).top);
     const topeTitulo = parseFloat(getComputedStyle(cabecera).top);

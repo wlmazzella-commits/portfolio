@@ -451,8 +451,9 @@ ul, ol { list-style: none; }
 .vidrio__imagen--ilustracion { border-style: solid; overflow: hidden; }
 .vidrio__imagen--ilustracion svg { display: block; width: 100%; height: 100%; }
 @media (min-width: 901px) {
-  .proyectos__cabecera { position: sticky; top: 84px; z-index: 2; padding-bottom: 8px; }
-  #proyectos .historia__visual { top: calc(24vh + 70px); }
+  /* Quedan fijos en el mismo lugar donde los deja el índice (lo calcula script.js) */
+  .proyectos__cabecera { position: sticky; top: var(--tope-proyectos, 84px); z-index: 2; padding-bottom: 8px; }
+  #proyectos .historia__visual { top: var(--tope-imagen, calc(24vh + 70px)); }
 }
 .menu__rol { font-weight: 400; color: var(--secundario); }
 @media (max-width: 600px) { .menu__rol { display: none; } }
