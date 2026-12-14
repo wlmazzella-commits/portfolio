@@ -104,6 +104,12 @@ ul, ol { list-style: none; }
   border-radius: 999px;
 }
 .menu__nombre { font-weight: 700; text-decoration: none; letter-spacing: -.01em; }
+/* Nombre: al pasar el mouse salta de costado al ritmo de la foto de la portada (130ms), con un destello en el medio */
+.menu__firma { display: inline-block; border-radius: 4px; }
+.menu__firma.glitch { animation: firma-saltos .52s steps(1, end), firma-destello .52s steps(1, end); }
+@keyframes firma-saltos { 0% { transform: translateX(-4px); } 25% { transform: translateX(3px); } 50% { transform: none; } 75% { transform: translateX(-2px); } 100% { transform: none; } }
+@keyframes firma-destello { 0% { background: transparent; color: inherit; } 50% { background: var(--texto); color: var(--fondo); } 68% { background: transparent; color: inherit; } }
+@media (prefers-reduced-motion: reduce) { .menu__firma.glitch { animation: none; } }
 .menu__links { display: flex; gap: 24px; font-size: .95rem; }
 .menu__links a { text-decoration: none; color: var(--secundario); }
 .menu__links a:hover { color: var(--texto); }

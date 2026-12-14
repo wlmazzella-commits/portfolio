@@ -368,3 +368,23 @@ document.querySelectorAll('.mas-uno__btn').forEach((boton) => {
   window.addEventListener('resize', pedir);
   acompanar();
 })();
+
+// ---------- Nombre del menú: al pasar el mouse salta de costado con un destello, como la foto de la portada ----------
+(() => {
+  const nombre = document.querySelector('.menu__nombre');
+  if (!nombre) return;
+  const nodo = [...nombre.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+  if (!nodo) return;
+  const firma = document.createElement('span');
+  firma.className = 'menu__firma';
+  firma.textContent = nodo.textContent;
+  nombre.replaceChild(firma, nodo);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const activar = () => {
+    if (firma.classList.contains('glitch')) return;
+    firma.classList.add('glitch');
+    setTimeout(() => firma.classList.remove('glitch'), 520);
+  };
+  nombre.addEventListener('mouseenter', activar);
+  nombre.addEventListener('focus', activar);
+})();
