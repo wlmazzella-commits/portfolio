@@ -322,7 +322,7 @@ ul, ol { list-style: none; }
 .caso__volver { display: inline-block; margin: 0 0 40px; }
 .caso__titulo { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.05; }
 .caso__bajada { font-size: 1.2rem; max-width: 52ch; margin-top: 20px; }
-.caso__ficha { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; padding: 22px 28px; }
+.caso__ficha { display: grid; grid-template-columns: auto auto 1fr; gap: 16px 64px; margin-top: 36px; padding: 28px; }
 .caso__ficha dt { font-size: .8rem; color: var(--secundario); margin-bottom: 4px; }
 .caso__ficha dd { margin: 0; font-weight: 500; }
 .caso__bloque { margin-top: 110px; }
@@ -353,7 +353,8 @@ ul, ol { list-style: none; }
 .caso + .pie { padding-left: 0; width: min(880px, calc(100% - 48px)); }
 
 @media (max-width: 900px) {
-  .caso__ficha { grid-template-columns: 1fr 1fr; }
+  .caso__ficha { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .caso__ficha > div:last-child { grid-column: 1 / -1; }
   .caso__cifras, .caso__dos { grid-template-columns: 1fr; }
   .caso__viaje { grid-template-columns: 1fr; }
   .caso__viaje::before { top: 18px; bottom: 18px; left: 18px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--vidrio-borde), var(--acento)); }
