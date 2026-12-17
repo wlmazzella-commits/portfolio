@@ -120,7 +120,7 @@ actualizarProgreso();
 (() => {
   const lienzo = document.getElementById('foto-flash');
   if (!lienzo) return;
-  const fotos = ['img/wal-1-recorte.png', 'img/wal-2-recorte.png', 'img/wal-3-recorte.png'];
+  const fotos = ['img/wal-1-recorte.png', 'img/wal-2-recorte.png', 'img/wal-3-recorte.png', 'img/wal-4-recorte.png'];
   fotos.forEach(f => { new Image().src = f; });
   const azar = (a, b) => Math.random() * (b - a) + a;
   const elegir = () => fotos[Math.floor(Math.random() * fotos.length)];
