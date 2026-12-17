@@ -897,6 +897,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   #proyectos .historia__paso:last-child { border-bottom: 0; }
   #proyectos .historia__titulo { font-size: 1.3rem !important; }
 }
+/* "Leer el caso": en celular y tablet el texto ya no es flex, y un enlace en línea ignora el margen de arriba */
+@media (max-width: 900px) { #proyectos .enlace { display: inline-block; margin-top: 12px; } }
 
 /* Curiosidades: botón +1 */
 #datos .grilla-3 > article { display: flex; flex-direction: column; }
