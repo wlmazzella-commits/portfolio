@@ -469,10 +469,13 @@ ul, ol { list-style: none; }
 .vidrio__imagen--ilustracion svg { display: block; width: 100%; height: 100%; }
 @media (min-width: 901px) {
   /* Quedan fijos en el mismo lugar donde los deja el índice (lo calcula script.js) */
-  .proyectos__cabecera { position: sticky; top: var(--tope-proyectos, 84px); z-index: 2; padding-bottom: 8px; }
+  /* La cabecera ocupa solo la columna de la imagen y no recibe clics:
+     así nunca tapa el "Leer el caso" de la columna de los casos */
+  .proyectos__cabecera {
+    position: sticky; top: var(--tope-proyectos, 84px); z-index: 2; padding-bottom: 8px;
+    max-width: calc((100% - 64px) / 2); pointer-events: none;
+  }
   #proyectos .historia__visual { top: var(--tope-imagen, calc(24vh + 70px)); }
-  /* La bajada ocupa solo el ancho de la columna de la imagen, para no chocar con el texto del caso */
-  .proyectos__cabecera .secundario { max-width: calc((100% - 64px) / 2); }
   /* El último caso se queda fijo junto a la imagen un rato antes de que se vaya la sección
      (la misma distancia de scroll que separa a los demás casos) */
   /* Cada caso hace una pausa breve: se queda quieto al lado de la imagen antes de dar paso al siguiente,

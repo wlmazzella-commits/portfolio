@@ -67,7 +67,8 @@ function fundirCasos() {
     const o = Math.max(0, 1 - distancia / v.height);
     p.style.transition = 'none';
     p.style.opacity = o.toFixed(3);
-    p.style.pointerEvents = o > 0.5 ? '' : 'none';
+    // Mientras el caso se ve, se puede tocar; solo se apaga cuando ya casi desapareció
+    p.style.pointerEvents = o > 0.15 ? '' : 'none';
   });
 }
 const pedirCaso = () => { if (!pendienteCaso) { pendienteCaso = true; requestAnimationFrame(marcarCaso); } };
